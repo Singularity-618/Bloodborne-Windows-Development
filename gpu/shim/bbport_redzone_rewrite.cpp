@@ -341,7 +341,7 @@ extern "C" int bbgpu_rewrite_redzone_leaf(const uint8_t* src, size_t src_len, ui
         for (ZyanU8 i = 0; i < inst.operand_count_visible; ++i) {
             if (ops[i].type == ZYDIS_OPERAND_TYPE_MEMORY &&
                 ops[i].mem.base == ZYDIS_REGISTER_RSP) {
-                const int64_t disp = ops[i].mem.disp.has_displacement ? ops[i].mem.disp.value : 0;
+                const int64_t disp = ops[i].mem.disp.value;
                 if (disp < 0) {
                     return 0; // Negative red-zone access must never survive.
                 }

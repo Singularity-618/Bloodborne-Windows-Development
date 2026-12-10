@@ -598,9 +598,9 @@ static bool ComputeOffset(Xbyak::CodeGenerator& c, Xbyak::Reg32 reg, PassInfo& p
         ABORT_ON_FAILURE(EmitComputeOffsetBitFieldUExtract(c, reg, pass_info, inst));
         return true;
     default:
-        LOG_ERROR(Render_Recompiler, "Unexpected instruction for offset computation, {}",
-                  magic_enum::enum_name(inst->GetOpcode()));
-        return false;
+    LOG_ERROR(Render_Recompiler, "Unexpected instruction for offset computation, {}",
+              Shader::IR::NameOf(inst->GetOpcode()));
+    return false;
     }
 }
 

@@ -574,7 +574,16 @@ IR::U32 CalculateBufferAddress(IR::IREmitter& ir, const IR::Inst& inst, const In
         const IR::U32 vgpr_index = IR::GetBufferIndexArg(&inst);
         index = ir.IAdd(index, vgpr_index);
     }
-    if (buffer.add_tid_enable) {
+        if (buffer.add_tid_enable) {
+        if (info.sw_stage != SwStage::Compute) {
+            LOG_WARNING(Render_Recompiler,
+                        "add_tid_enable outside compute: shader={:#x}, hw_stage={}, sw_stage={}, opcode={}",
+                        info.pgm_hash,
+                        static_cast<u32>(info.hw_stage),
+                        static_cast<u32>(info.sw_stage),
+                        IR::NameOf(inst.GetOpcode()));
+        }
+
         ASSERT_MSG(info.sw_stage == SwStage::Compute,
                    "Thread ID buffer addressing is not supported outside of compute.");
         const IR::U32 thread_id{ir.LaneId()};

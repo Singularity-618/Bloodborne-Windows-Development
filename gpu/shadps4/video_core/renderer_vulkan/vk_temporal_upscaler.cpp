@@ -1728,38 +1728,7 @@ float TemporalUpscaler::SceneMipBias() const {
 }
 
 void TemporalUpscaler::ApplyFsr3Tuning() {
-    if (!context) {
-        return;
-    }
-    const auto& s = BbSettings::Get();
-    const std::array<float, 5> wanted{
-        s.fsr3_velocity_factor.load(std::memory_order_relaxed),
-        s.fsr3_reactiveness_scale.load(std::memory_order_relaxed),
-        s.fsr3_shading_change_scale.load(std::memory_order_relaxed),
-        s.fsr3_accumulation.load(std::memory_order_relaxed),
-        s.fsr3_min_disocclusion.load(std::memory_order_relaxed),
-    };
-    if (fsr3_tuned == context && wanted == fsr3_tuning) {
-        return;
-    }
-    // The portable context serializes this with its dispatches (also on the recording threads).
-    const FfxVkPortableUpscaleTuning tuning{
-        .structSize = sizeof(FfxVkPortableUpscaleTuning),
-        .velocityFactor = wanted[0],
-        .reactivenessScale = wanted[1],
-        .shadingChangeScale = wanted[2],
-        .accumulationAddedPerFrame = wanted[3],
-        .minDisocclusionAccumulation = wanted[4],
-    };
-    if (ffxVkPortableUpscaleContextSetTuning(context, &tuning) == FFX_VK_PORTABLE_OK) {
-        if (fsr3_tuned == context) {
-            std::printf("Upscaler: FSR 3.1 tuning: velocity %.2f, reactiveness %.2f, shading %.2f, "
-                        "accumulation %.3f, disocclusion %.3f\n",
-                        wanted[0], wanted[1], wanted[2], wanted[3], wanted[4]);
-        }
-        fsr3_tuning = wanted;
-        fsr3_tuned = context;
-    }
+    // Custom FSR3 tuning is unavailable in the current portable FSR API.
 }
 
 bool TemporalUpscaler::Scaled() const {
