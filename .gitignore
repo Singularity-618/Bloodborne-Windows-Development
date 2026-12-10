@@ -32,3 +32,7 @@ test_th.*
 .vscode/
 .idea/
 push_to_github.bat
+build_error.txt
+crash-load*.txt
+diagnosticos/
+capturar_sesion.bat
