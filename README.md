@@ -44,7 +44,7 @@ This is an ongoing development project, not an official PC release or a complete
 ## Development status
 
 <blockquote>
-**EXPERIMENTAL — ACTIVE DEVELOPMENT**
+EXPERIMENTAL — ACTIVE DEVELOPMENT
 
 The game has successfully booted and reached playable gameplay on the development machine. Extended gameplay has also been tested.
 
