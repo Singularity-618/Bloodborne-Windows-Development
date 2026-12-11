@@ -23,7 +23,7 @@
 
 ## About the project
 
-**Bloodborne Windows Development** is an experimental community-driven development project focused on improving the Windows experience of Bloodborne.
+Bloodborne Windows Development is an experimental community-driven development project focused on improving the Windows experience of Bloodborne.
 
 Based on the original [Bloodborne PC Windows Port](https://github.com/Mrsuss60/bloodborne_pc_windows_port), this repository contains additional modifications, compatibility experiments, performance adjustments, and debugging work.
 
