@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  **Bringing Bloodborne closer to a native Windows experience.**
+    Bringing Bloodborne closer to a native Windows experience.
 </p>
 
 <p align="center">
